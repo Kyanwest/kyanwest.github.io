@@ -1,0 +1,506 @@
+/* =========================================================
+   Kyan West portfolio — shared styles
+   ---------------------------------------------------------
+   Sections:
+   1. Design tokens (light / dark themes)
+   2. Base elements
+   3. Site header and navigation
+   4. Page layout
+   5. Splash page photos
+   6. Projects and contact
+   7. Résumé paper layout
+   8. Print styles
+   ========================================================= */
+
+/* 1. Design tokens */
+:root {
+  color-scheme: light dark;
+
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #5f6b7a;
+  --border: #dfe3e8;
+  --accent: #1a4d8f;
+  --accent-hover: #123963;
+  --on-accent: #ffffff;
+  --placeholder-bg: #e9edf2;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12161c;
+    --surface: #1b212a;
+    --text: #e6e9ee;
+    --muted: #a3adba;
+    --border: #2d3541;
+    --accent: #8ab4ff;
+    --accent-hover: #b3ccff;
+    --on-accent: #0f172a;
+    --placeholder-bg: #252c36;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* 2. Base elements */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.55rem 0.85rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Hidden from sighted users but available to screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 3. Site header and navigation */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  width: min(100% - 2.5rem, 980px);
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.site-name {
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.site-name:hover {
+  color: var(--text);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-nav a {
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+/* The current page is marked in the HTML with aria-current. */
+.site-nav a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* 4. Page layout */
+.page {
+  width: min(100% - 2.5rem, 980px);
+  margin: 0 auto;
+  padding: clamp(1.75rem, 5vw, 3.25rem) 0;
+}
+
+.page > h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.page > h1 + p {
+  max-width: 65ch;
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.page h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.page p {
+  max-width: 70ch;
+}
+
+.site-footer {
+  margin-top: 2rem;
+  padding: 1.5rem 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* 5. Splash page photos */
+.hero-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 1.75rem);
+  align-items: center;
+  justify-items: center;
+  padding: clamp(1rem, 5vh, 3rem) 0;
+}
+
+.photo-frame {
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+}
+
+/* Placeholder boxes are styled so the splash page looks finished before
+   real photos are added. Replace the inner div with an <img> when ready. */
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--placeholder-bg);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.photo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--placeholder-bg);
+}
+
+/* 6. Projects and contact */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.project-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.project-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.project-card p + ul {
+  margin-top: 0.9rem;
+}
+
+.project-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.project-card li + li {
+  margin-top: 0.2rem;
+}
+
+.contact-list {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-label {
+  min-width: 5.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* 7. Résumé paper layout
+   The résumé intentionally keeps a white page with dark ink in both themes,
+   like a PDF viewed in a document reader. The surrounding site still follows
+   the visitor's light/dark preference. */
+.resume-page {
+  padding-top: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.resume-paper {
+  width: min(100%, 8.5in);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid #e0e4e8;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #1f2933;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 10px 28px rgba(15, 23, 42, 0.08);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.resume-paper a {
+  color: #1a4d8f;
+}
+
+/* Cancel the page-width rule for resume content so the paper controls its own lines. */
+.resume-paper p {
+  max-width: none;
+}
+
+.resume-header {
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid #1f2933;
+  text-align: center;
+}
+
+.resume-header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.45rem;
+  margin: 0.55rem 0 0;
+  color: #3d4855;
+  font-size: 0.82rem;
+}
+
+.resume-section {
+  margin-top: 1.35rem;
+}
+
+.resume-section h2 {
+  margin: 0 0 0.65rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid #9aa5b1;
+  color: #1f2933;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resume-entry + .resume-entry {
+  margin-top: 0.9rem;
+}
+
+.resume-entry-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+  align-items: baseline;
+}
+
+.resume-entry-header h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.resume-location {
+  color: #52606d;
+  font-weight: 400;
+}
+
+.resume-date {
+  color: #52606d;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.resume-role {
+  margin: 0.1rem 0 0.25rem;
+  color: #3d4855;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.resume-entry ul,
+.resume-projects {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.resume-entry li,
+.resume-projects li {
+  margin-top: 0.25rem;
+}
+
+.resume-projects li:first-child {
+  margin-top: 0;
+}
+
+.resume-skills {
+  margin: 0;
+}
+
+.resume-skills p {
+  margin: 0;
+}
+
+.resume-skills p + p {
+  margin-top: 0.35rem;
+}
+
+/* 8. Print styles */
+@page {
+  margin: 0.5in;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link {
+    display: none;
+  }
+
+  .page,
+  .resume-page {
+    width: auto;
+    padding: 0;
+  }
+
+  .resume-paper {
+    width: auto;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .resume-paper a {
+    color: #000000;
+    text-decoration: none;
+  }
+}
+
+/* Respect visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Stack the splash photos on narrow screens. */
+@media (max-width: 640px) {
+  .hero-photos {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-entry-header {
+    display: block;
+  }
+
+  .resume-date {
+    display: block;
+    margin-top: 0.1rem;
+  }
+}
