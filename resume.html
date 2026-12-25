@@ -3,54 +3,139 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Resume — Kyan West</title>
-  <style>
-    /* Light theme */
-    :root {
-      --bg: #f9f9f9;
-      --text: #222;
-      --nav-text: #555;
-      --link: #0366d6;
-      --hero-bg: #e0e7ff;
-      --placeholder-bg: #ddd;
-      --footer-bg: #fff;
-      --footer-text: #666;
-    }
-    body {background: var(--bg); color: var(--text); margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;}
-    header, footer, nav a, nav a:hover {color: var(--nav-text);} 
-    nav a:hover {color: var(--link);} 
-    a:link, a:visited {color: var(--link);} 
-    .hero {background: var(--hero-bg); padding:4rem 1rem; text-align:center;}
-    footer {font-size:.8rem; color: var(--footer-text); background: var(--footer-bg); border-top:1px solid #ddd;}
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1e1e1e; --text: #e0e0e0; --nav-text: #bbb; --link: #79baff; --hero-bg: #2c3e50; --placeholder-bg: #444; --footer-bg: #2a2a2a; --footer-text: #a3a3a3;
-      }
-      header, nav a, nav a:hover {color: var(--nav-text);} 
-    }
-  </style>
+  <meta name="description" content="Résumé of Kyan West, aerospace engineer." />
+  <title>Résumé — Kyan West</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <h1>Kyan West</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="resume.html">Resume</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-name" href="index.html">Kyan West</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html" aria-current="page">Resume</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <section class="hero">
-    <h2>Résumé</h2>
-    <p>Please download the PDF version of my résumé.</p>
-    <a href="resume.pdf" target="_blank">Download PDF</a>
-  </section>
+  <main id="main" class="page resume-page">
+    <article class="resume-paper" aria-label="Résumé">
+      <header class="resume-header">
+        <h1>Kyan West</h1>
+        <p class="resume-contact">
+          <a href="mailto:kyanwest13@gmail.com">kyanwest13@gmail.com</a>
+          <span aria-hidden="true">•</span>
+          <span>Seattle, WA</span>
+          <span aria-hidden="true">•</span>
+          <a href="https://www.linkedin.com/in/kyan-west/">linkedin.com/in/kyan-west</a>
+          <span aria-hidden="true">•</span>
+          <span>U.S. Navy Veteran</span>
+        </p>
+      </header>
 
-  <footer>
-    © <span id="y"></span> Kyan West
+      <section class="resume-section" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <h3>University of Washington</h3>
+            <span class="resume-date">June 2026</span>
+          </div>
+          <p class="resume-role">B.S. in Aeronautics &amp; Astronautics Engineering; GPA: 3.58</p>
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Relevant Experience</h2>
+
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <h3>Wave Motion Launch Corporation <span class="resume-location">— Seattle, WA</span></h3>
+            <span class="resume-date">Apr 2025 – Jan 2026</span>
+          </div>
+          <p class="resume-role">Mechanical Engineering Intern</p>
+          <ul>
+            <li>Designed, fabricated, and installed a hydraulically actuated nozzle opening mechanism, verifying structural performance of the steel linkage via FEA and validating reliable actuation under high-load operating conditions.</li>
+            <li>Developed a control and data acquisition system to actuate 7 hydraulically driven valves, integrating sensor feedback to enable system monitoring, remote operation, and safe emergency shutdown with a 10 s response.</li>
+            <li>Designed and iterated 3D printed propellant charge geometries across ∼70 test firings, supporting iterative build and test cycles to reduce burn residue and improve particulate flow for increased propulsion efficiency.</li>
+            <li>Performed CFD analysis on 5 nozzle geometries in ANSYS Fluent, evaluating velocity profiles and flow separation across 30+ design iterations to support fabrication and high-velocity performance testing.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <h3>ANPC Sponsored UAV Capstone Project <span class="resume-location">— University of Washington</span></h3>
+            <span class="resume-date">Jan 2026 – June 2026</span>
+          </div>
+          <p class="resume-role">Systems Integration Engineer</p>
+          <ul>
+            <li>Led hardware selection through Pugh trade studies, developing weight, power, and space budgets and presenting results at PDR/CDR to drive component selection and procurement.</li>
+            <li>Designed, fabricated, and integrated custom mounting hardware onto a COTS UAV platform, resolving fit and interface issues during assembly and validating structural integrity via buckling analysis (&lt; 100 N load case).</li>
+            <li>Supported system integration and test readiness by managing procurement, coordinating avionics and communication interfaces, and troubleshooting hardware compatibility issues during build.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <h3>Washington Aerial Robotics (WAAR) <span class="resume-location">— University of Washington</span></h3>
+            <span class="resume-date">May 2025 – June 2026</span>
+          </div>
+          <p class="resume-role">Systems Integration Member</p>
+          <ul>
+            <li>Evaluated and selected a stereo vision camera system for GPS-denied UAS navigation, supporting onboard depth perception and hardware integration.</li>
+            <li>Assessed SLAM algorithms against constrained onboard compute (Raspberry Pi Compute Module 5), identifying a viable low-power approach and implementing an A* path planning algorithm.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <h3>Illimited Lab <span class="resume-location">— University of Washington</span></h3>
+            <span class="resume-date">Jan 2025 – Mar 2025</span>
+          </div>
+          <p class="resume-role">Research Assistant</p>
+          <ul>
+            <li>Manufactured two ray-inspired robotic structures and conducted shaker table testing across 6 actuation points under controlled excitation.</li>
+            <li>Instrumented models with vibration sensors and optical tracking to capture dynamic response, identifying natural frequencies and propulsion modes from single-point actuation.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <h3>AIAA Student Chapter <span class="resume-location">— University of Washington</span></h3>
+            <span class="resume-date">Oct 2024 – June 2026</span>
+          </div>
+          <p class="resume-role">President</p>
+          <ul>
+            <li>Led the AIAA student chapter by coordinating large attendance industry events, promoting professional development, and expanding membership through outreach and industry partnerships.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <ul class="resume-projects">
+          <li><strong>Nanophloat:</strong> Designed and tested a photodiode-based chlorophyll sensor using fluorescence response for an autonomous water monitoring system, reducing projected system cost by $700 per unit.</li>
+          <li><strong>Vehicle Restoration:</strong> Currently restoring a 1996 Chevrolet Silverado, diagnosing electrical faults, repairing wiring, and performing structural steel bodywork.</li>
+          <li><strong>Husky Flying Club:</strong> Assisted in the assembly of a Vans RV-12iS aircraft, using engineering drawings, aircraft build manuals, and fastening procedures to support airframe and systems installation.</li>
+        </ul>
+      </section>
+
+      <section class="resume-section" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills / Certifications</h2>
+        <div class="resume-skills">
+          <p>SolidWorks, ANSYS, MATLAB; Data Acquisition &amp; Sensor Integration; Structural Analysis; GD&amp;T</p>
+          <p>Security Clearance: Secret (inactive)</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Kyan West
   </footer>
-  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>

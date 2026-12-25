@@ -3,66 +3,52 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Contact Kyan West." />
   <title>Contact — Kyan West</title>
-  <style>
-    /* Light theme */
-    :root {
-      --bg: #f9f9f9;
-      --text: #222;
-      --nav-text: #555;
-      --link: #0366d6;
-      --hero-bg: #e0e7ff;
-      --placeholder-bg: #ddd;
-      --footer-bg: #fff;
-      --footer-text: #666;
-    }
-    body {background: var(--bg); color: var(--text); margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;}
-    header, footer, nav a, nav a:hover {color: var(--nav-text);} 
-    nav a:hover {color: var(--link);} 
-    a:link, a:visited {color: var(--link);} 
-    form {max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.8rem;}
-    label {font-weight: bold;}
-    input, textarea {font-size: 1rem; padding: 0.4rem; border: 1px solid #ccc; border-radius: 4px;}
-    button {padding: 0.6rem 1.2rem; background: var(--link); color: #fff; border: none; border-radius: 4px; cursor: pointer;}
-    button:hover {background: #025aa5;}
-    footer {font-size:.8rem; color: var(--footer-text); background: var(--footer-bg); border-top:1px solid #ddd;}
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1e1e1e; --text: #e0e0e0; --nav-text: #bbb; --link: #79baff; --hero-bg: #2c3e50; --placeholder-bg: #444; --footer-bg: #2a2a2a; --footer-text: #a3a3a3;
-      }
-      header, nav a, nav a:hover {color: var(--nav-text);} 
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <h1>Kyan West</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="resume.html">Resume</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-name" href="index.html">Kyan West</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <section class="hero" style="text-align:center; background:#e0e7ff; padding:2rem 1rem;">
-    <h2>Contact Me</h2>
-    <p>Fill in the form below and I’ll get back to you.</p>
-    <form method="post" action="mailto:kyanwest13@gmail.com" enctype="text/plain">
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" required>
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required>
-      <label for="message">Message</label>
-      <textarea id="message" name="message" rows="4" required></textarea>
-      <button type="submit">Send</button>
-    </form>
-  </section>
+  <main id="main" class="page">
+    <h1>Contact</h1>
+    <p>Reach me by email or connect with me on LinkedIn.</p>
 
-  <footer>
-    © <span id="y"></span> Kyan West
+    <ul class="contact-list">
+      <li>
+        <span class="contact-label">Email</span>
+        <a href="mailto:kyanwest13@gmail.com">kyanwest13@gmail.com</a>
+      </li>
+      <li>
+        <span class="contact-label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/kyan-west/">linkedin.com/in/kyan-west</a>
+      </li>
+      <li>
+        <span class="contact-label">GitHub</span>
+        <a href="https://github.com/kyanwest">github.com/kyanwest</a>
+      </li>
+      <li>
+        <span class="contact-label">Location</span>
+        <span>Seattle, WA</span>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Kyan West
   </footer>
-  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>

@@ -3,54 +3,36 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="About Kyan West, aerospace engineer." />
   <title>About — Kyan West</title>
-  <style>
-    /* Light theme */
-    :root {
-      --bg: #f9f9f9;
-      --text: #222;
-      --nav-text: #555;
-      --link: #0366d6;
-      --hero-bg: #e0e7ff;
-      --placeholder-bg: #ddd;
-      --footer-bg: #fff;
-      --footer-text: #666;
-    }
-    body {background: var(--bg); color: var(--text); margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;}
-    header, footer, nav a, nav a:hover {color: var(--nav-text);} 
-    nav a:hover {color: var(--link);} 
-    a:link, a:visited {color: var(--link);} 
-    .content {max-width:960px; margin:auto; padding:2rem 1rem;}
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1e1e1e; --text: #e0e0e0; --nav-text: #bbb; --link: #79baff; --hero-bg: #2c3e50; --placeholder-bg: #444; --footer-bg: #2a2a2a; --footer-text: #a3a3a3;
-      }
-      header, nav a, nav a:hover {color: var(--nav-text);} 
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <h1>Kyan West</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="resume.html">Resume</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-name" href="index.html">Kyan West</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="content">
-    <h2>About Me</h2>
-    <p>Aerospace engineering student at <a href="https://www.stanford.edu">Stanford University</a>, passionate about propulsion, controls, and experimental testing. Experienced with CAD (SolidWorks, Fusion 360), FEM analysis (Abaqus, ANSYS), and rapid prototyping (CNC, 3‑D printing, welding).</p>
-    <p>Beyond the lab, I enjoy reading on thermodynamics, solving puzzles, and exploring the outdoors.</p>
+  <main id="main" class="page">
+    <h1>About Me</h1>
+    <p>I am a U.S. Navy Veteran and an aerospace engineering graduate from the University of Washington, where I earned a B.S. in Aeronautics &amp; Astronautics Engineering. My experience includes propulsion testing, mechanical design, systems integration, and experimental research.</p>
+    <p>I am passionate about propulsion, controls, and experimental testing. My toolkit includes SolidWorks, ANSYS, MATLAB, data acquisition and sensor integration, structural analysis, and GD&amp;T.</p>
+    <p>Outside of engineering, I enjoy reading on thermodynamics, solving puzzles, and exploring the outdoors.</p>
     <p>Connect with me on <a href="https://github.com/kyanwest">GitHub</a> and <a href="https://www.linkedin.com/in/kyan-west/">LinkedIn</a>.</p>
   </main>
 
-  <footer>
-    © <span id="y"></span> Kyan West
+  <footer class="site-footer">
+    © 2026 Kyan West
   </footer>
-  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>
