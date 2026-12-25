@@ -9,13 +9,53 @@
     header, footer {text-align:center; padding:2rem 1rem;}
     nav a {margin:0 1rem; text-decoration:none; color:#555;}
     nav a:hover {color:#000;}
-    .hero {background:#e0e7ff; padding:4rem 1rem; color:#111;}
+    /* Light theme */
+    :root {
+      --bg: #f9f9f9;
+      --text: #222;
+      --nav-text: #555;
+      --link: #0366d6;
+      --hero-bg: #e0e7ff;
+      --placeholder-bg: #ddd;
+      --footer-bg: #fff;
+      --footer-text: #666;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header, footer, nav a, nav a:hover {
+      color: var(--nav-text);
+    }
+    nav a:hover {
+      color: var(--link);
+    }
+    .hero {background: var(--hero-bg); padding:4rem 1rem; color: var(--text); display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:1rem;}
     .hero h1 {margin-bottom:.5rem; font-size:2.5rem;}
     .hero p {font-size:1.2rem;}
-    .image-placeholder {display:inline-block; width:200px; height:200px; margin:1rem; background:#ddd; border-radius:8px; text-align:center;}
+    .image-placeholder {display:inline-block; width:200px; height:200px; margin:1rem; background:var(--placeholder-bg); border-radius:8px; text-align:center;}
     .image-placeholder img {max-width:100%; max-height:100%; vertical-align:middle;}
-    footer {font-size:.8rem; color:#666; background:#fff; border-top:1px solid #ddd;}
-    a:link, a:visited {color:#0366d6;}
+    footer {font-size:.8rem; color:var(--footer-text); background:var(--footer-bg); border-top:1px solid #ddd;}
+    a:link, a:visited {color: var(--link);}
+
+    /* Dark mode */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1e1e1e;
+        --text: #e0e0e0;
+        --nav-text: #bbb;
+        --link: #79baff;
+        --hero-bg: #2c3e50;
+        --placeholder-bg: #444;
+        --footer-bg: #2a2a2a;
+        --footer-text: #a3a3a3;
+      }
+      header, nav a, nav a:hover {color: var(--nav-text);}        
+    }
+
+    a:link, a:visited {color: var(--link);}
   </style>
 </head>
 <body>
